@@ -1,0 +1,36 @@
+
+
+
+
+
+<h2>Home Page</h2>
+
+<h3>Subscribe to our newsletter</h3>
+
+<form #subForm="ngForm" (ngSubmit)="subscribe(subForm)">
+
+  <input 
+    type="email"
+    name="subscriptionEmail"
+    ngModel
+    required
+    email
+    placeholder="Enter your email"
+    #subscriptionEmail="ngModel">
+
+  @if(subscriptionEmail.invalid && subscriptionEmail.touched) {
+    <div class="error">Please enter a valid email</div>
+  }
+
+  <button [disabled]="subForm.invalid">Subscribe</button>
+
+</form>
+
+
+
+
+
+
+<app-hero></app-hero>
+<app-product></app-product>
+

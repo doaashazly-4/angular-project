@@ -1,0 +1,31 @@
+<h2>Login</h2>
+
+<form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+
+  <label>Email</label>
+  <input type="email"  name="email"  ngModel  required email #email="ngModel">
+
+  @if(email.invalid && email.touched) {
+    <div class="error">
+      Please enter a valid email
+    </div>
+  }
+
+  <label>Password</label>
+  <input  type="password"  name="password"  ngModel  required  minlength="6"  #password="ngModel">
+
+  @if(password.invalid && password.touched) {
+    <div class="error">
+      Password must be at least 6 characters
+    </div>
+  }
+
+  @if(invalidCredentials) {
+    <div class="error">
+      Invalid email or password
+    </div>
+  }
+
+  <button [disabled]="loginForm.invalid">Login</button>
+
+</form>

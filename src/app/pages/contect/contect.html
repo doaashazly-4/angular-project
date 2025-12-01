@@ -1,0 +1,32 @@
+
+<div class="container py-5">
+  <h2 class="text-center mb-4">Contact Us</h2>
+  <p class="text-center mb-5">
+    Have a question or feedback? Send us a message and we will get back to you.
+  </p>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <form (ngSubmit)="submitForm()">
+
+        <div class="mb-3">
+          <label for="name" class="form-label">Name</label>
+          <input [(ngModel)]="name" name="name" type="text" id="name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input [(ngModel)]="email" name="email" type="email" id="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="message" class="form-label">Message</label>
+          <textarea [(ngModel)]="message" name="message" id="message" class="form-control" rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+
+      </form>
+    </div>
+  </div>
+</div>
